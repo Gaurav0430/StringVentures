@@ -40,7 +40,7 @@ def process_pdf():
 def get_relevant_context(query, vector_store, k=3):
     relevant_docs = vector_store.similarity_search(query, k=k)
     context = "\n".join([doc.page_content for doc in relevant_docs])
-    return context
+    return context.lower() 
 
 if uploaded_file:
     st.success("📄 PDF Uploaded Successfully!")
